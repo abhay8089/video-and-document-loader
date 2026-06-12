@@ -255,10 +255,22 @@ def launch_claude(argv: Sequence[str] | None = None) -> None:
     except KeyboardInterrupt:
         if process is not None and process.pid:
             kill_pid_tree_best_effort(process.pid)
-            process.wait()
+        process.wait()
         raise
     finally:
         if process is not None and process.pid:
             unregister_pid(process.pid)
 
-    raise SystemExit(return_code)
+        raise SystemExit(return_code)
+
+
+def serve_portal() -> None:
+        """Start the FCC Portal server (registered as `fcc-portal` script)."""
+        import uvicorn
+    
+        from portal.portal import create_app
+    
+        asgi_app = create_app()
+        config = uvicorn.Config(asgi_app, host="0.0.0.0", port=8080, log_level="debug")
+        server = uvicorn.Server(config)
+        server.run()

@@ -15,3 +15,7 @@ debug-*.log
 llama_cache
 .smoke-results
 .vscode
+portal_data.db
+*.log
+fix_*.py
+test_portal.py
